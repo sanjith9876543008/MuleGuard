@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 650px;
+                 background-color: #111827;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#ef4444", "font": {"color": "white"}, "id": "ACC5", "label": "ACC5", "shape": "dot", "title": "Received: 8522 | Sent: 21106"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC11", "label": "ACC11", "shape": "dot", "title": "Received: 22468 | Sent: 15074"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC7", "label": "ACC7", "shape": "dot", "title": "Received: 16580 | Sent: 2961"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC3", "label": "ACC3", "shape": "dot", "title": "Received: 14492 | Sent: 13704"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC6", "label": "ACC6", "shape": "dot", "title": "Received: 9201 | Sent: 4326"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC4", "label": "ACC4", "shape": "dot", "title": "Received: 13698 | Sent: 8497"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC8", "label": "ACC8", "shape": "dot", "title": "Received: 22826 | Sent: 7789"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC10", "label": "ACC10", "shape": "dot", "title": "Received: 14848 | Sent: 5720"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC14", "label": "ACC14", "shape": "dot", "title": "Received: 12806 | Sent: 13993"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC17", "label": "ACC17", "shape": "dot", "title": "Received: 6100 | Sent: 7241"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC13", "label": "ACC13", "shape": "dot", "title": "Received: 10307 | Sent: 17096"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC16", "label": "ACC16", "shape": "dot", "title": "Received: 5282 | Sent: 16444"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC20", "label": "ACC20", "shape": "dot", "title": "Received: 11284 | Sent: 9553"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC12", "label": "ACC12", "shape": "dot", "title": "Received: 15324 | Sent: 18182"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC19", "label": "ACC19", "shape": "dot", "title": "Received: 12712 | Sent: 12869"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC15", "label": "ACC15", "shape": "dot", "title": "Received: 1764 | Sent: 13291"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC2", "label": "ACC2", "shape": "dot", "title": "Received: 17415 | Sent: 8747"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC1", "label": "ACC1", "shape": "dot", "title": "Received: 5085 | Sent: 20068"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC9", "label": "ACC9", "shape": "dot", "title": "Received: 7438 | Sent: 16095"}, {"color": "#ef4444", "font": {"color": "white"}, "id": "ACC18", "label": "ACC18", "shape": "dot", "title": "Received: 8333 | Sent: 3729"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC21", "label": "ACC21", "shape": "dot", "title": "Received: 0 | Sent: 4950"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC22", "label": "ACC22", "shape": "dot", "title": "Received: 4950 | Sent: 5358"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC23", "label": "ACC23", "shape": "dot", "title": "Received: 5358 | Sent: 7283"}, {"color": "#22c55e", "font": {"color": "white"}, "id": "ACC24", "label": "ACC24", "shape": "dot", "title": "Received: 7283 | Sent: 0"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "ACC5", "label": "Rs. 1574", "title": "Transfer: Rs. 1574", "to": "ACC11"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 1296", "title": "Transfer: Rs. 1296", "to": "ACC20"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 1165", "title": "Transfer: Rs. 1165", "to": "ACC10"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 494", "title": "Transfer: Rs. 494", "to": "ACC14"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 1233", "title": "Transfer: Rs. 1233", "to": "ACC2"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 2217", "title": "Transfer: Rs. 2217", "to": "ACC8"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 4519", "title": "Transfer: Rs. 4519", "to": "ACC12"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 1483", "title": "Transfer: Rs. 1483", "to": "ACC6"}, {"arrows": "to", "from": "ACC5", "label": "Rs. 4973", "title": "Transfer: Rs. 4973", "to": "ACC4"}, {"arrows": "to", "from": "ACC11", "label": "Rs. 2927", "title": "Transfer: Rs. 2927", "to": "ACC7"}, {"arrows": "to", "from": "ACC11", "label": "Rs. 4913", "title": "Transfer: Rs. 4913", "to": "ACC14"}, {"arrows": "to", "from": "ACC11", "label": "Rs. 1681", "title": "Transfer: Rs. 1681", "to": "ACC20"}, {"arrows": "to", "from": "ACC11", "label": "Rs. 4966", "title": "Transfer: Rs. 4966", "to": "ACC1"}, {"arrows": "to", "from": "ACC7", "label": "Rs. 2961", "title": "Transfer: Rs. 2961", "to": "ACC13"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 2301", "title": "Transfer: Rs. 2301", "to": "ACC6"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 1575", "title": "Transfer: Rs. 1575", "to": "ACC7"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 3467", "title": "Transfer: Rs. 3467", "to": "ACC2"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 831", "title": "Transfer: Rs. 831", "to": "ACC4"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 1527", "title": "Transfer: Rs. 1527", "to": "ACC5"}, {"arrows": "to", "from": "ACC3", "label": "Rs. 1008", "title": "Transfer: Rs. 1008", "to": "ACC10"}, {"arrows": "to", "from": "ACC6", "label": "Rs. 1964", "title": "Transfer: Rs. 1964", "to": "ACC3"}, {"arrows": "to", "from": "ACC6", "label": "Rs. 1389", "title": "Transfer: Rs. 1389", "to": "ACC17"}, {"arrows": "to", "from": "ACC6", "label": "Rs. 854", "title": "Transfer: Rs. 854", "to": "ACC14"}, {"arrows": "to", "from": "ACC6", "label": "Rs. 119", "title": "Transfer: Rs. 119", "to": "ACC1"}, {"arrows": "to", "from": "ACC4", "label": "Rs. 4419", "title": "Transfer: Rs. 4419", "to": "ACC11"}, {"arrows": "to", "from": "ACC4", "label": "Rs. 3787", "title": "Transfer: Rs. 3787", "to": "ACC19"}, {"arrows": "to", "from": "ACC4", "label": "Rs. 291", "title": "Transfer: Rs. 291", "to": "ACC16"}, {"arrows": "to", "from": "ACC8", "label": "Rs. 4044", "title": "Transfer: Rs. 4044", "to": "ACC10"}, {"arrows": "to", "from": "ACC8", "label": "Rs. 3181", "title": "Transfer: Rs. 3181", "to": "ACC13"}, {"arrows": "to", "from": "ACC8", "label": "Rs. 564", "title": "Transfer: Rs. 564", "to": "ACC2"}, {"arrows": "to", "from": "ACC10", "label": "Rs. 830", "title": "Transfer: Rs. 830", "to": "ACC17"}, {"arrows": "to", "from": "ACC10", "label": "Rs. 655", "title": "Transfer: Rs. 655", "to": "ACC12"}, {"arrows": "to", "from": "ACC10", "label": "Rs. 1670", "title": "Transfer: Rs. 1670", "to": "ACC8"}, {"arrows": "to", "from": "ACC10", "label": "Rs. 515", "title": "Transfer: Rs. 515", "to": "ACC5"}, {"arrows": "to", "from": "ACC10", "label": "Rs. 2050", "title": "Transfer: Rs. 2050", "to": "ACC16"}, {"arrows": "to", "from": "ACC14", "label": "Rs. 2749", "title": "Transfer: Rs. 2749", "to": "ACC3"}, {"arrows": "to", "from": "ACC14", "label": "Rs. 3881", "title": "Transfer: Rs. 3881", "to": "ACC17"}, {"arrows": "to", "from": "ACC14", "label": "Rs. 364", "title": "Transfer: Rs. 364", "to": "ACC9"}, {"arrows": "to", "from": "ACC14", "label": "Rs. 2758", "title": "Transfer: Rs. 2758", "to": "ACC2"}, {"arrows": "to", "from": "ACC17", "label": "Rs. 4498", "title": "Transfer: Rs. 4498", "to": "ACC11"}, {"arrows": "to", "from": "ACC17", "label": "Rs. 1817", "title": "Transfer: Rs. 1817", "to": "ACC9"}, {"arrows": "to", "from": "ACC17", "label": "Rs. 926", "title": "Transfer: Rs. 926", "to": "ACC3"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 3660", "title": "Transfer: Rs. 3660", "to": "ACC12"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 1392", "title": "Transfer: Rs. 1392", "to": "ACC8"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 3795", "title": "Transfer: Rs. 3795", "to": "ACC14"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 3690", "title": "Transfer: Rs. 3690", "to": "ACC10"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 2272", "title": "Transfer: Rs. 2272", "to": "ACC7"}, {"arrows": "to", "from": "ACC13", "label": "Rs. 2287", "title": "Transfer: Rs. 2287", "to": "ACC20"}, {"arrows": "to", "from": "ACC16", "label": "Rs. 2535", "title": "Transfer: Rs. 2535", "to": "ACC20"}, {"arrows": "to", "from": "ACC16", "label": "Rs. 3203", "title": "Transfer: Rs. 3203", "to": "ACC19"}, {"arrows": "to", "from": "ACC16", "label": "Rs. 4643", "title": "Transfer: Rs. 4643", "to": "ACC11"}, {"arrows": "to", "from": "ACC16", "label": "Rs. 1715", "title": "Transfer: Rs. 1715", "to": "ACC9"}, {"arrows": "to", "from": "ACC16", "label": "Rs. 2197", "title": "Transfer: Rs. 2197", "to": "ACC4"}, {"arrows": "to", "from": "ACC20", "label": "Rs. 923", "title": "Transfer: Rs. 923", "to": "ACC11"}, {"arrows": "to", "from": "ACC20", "label": "Rs. 2240", "title": "Transfer: Rs. 2240", "to": "ACC12"}, {"arrows": "to", "from": "ACC20", "label": "Rs. 1723", "title": "Transfer: Rs. 1723", "to": "ACC18"}, {"arrows": "to", "from": "ACC20", "label": "Rs. 4047", "title": "Transfer: Rs. 4047", "to": "ACC7"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 2750", "title": "Transfer: Rs. 2750", "to": "ACC14"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 2264", "title": "Transfer: Rs. 2264", "to": "ACC11"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 4624", "title": "Transfer: Rs. 4624", "to": "ACC6"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 3542", "title": "Transfer: Rs. 3542", "to": "ACC9"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 1101", "title": "Transfer: Rs. 1101", "to": "ACC18"}, {"arrows": "to", "from": "ACC12", "label": "Rs. 3901", "title": "Transfer: Rs. 3901", "to": "ACC13"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 1537", "title": "Transfer: Rs. 1537", "to": "ACC3"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 1334", "title": "Transfer: Rs. 1334", "to": "ACC20"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 2177", "title": "Transfer: Rs. 2177", "to": "ACC7"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 2269", "title": "Transfer: Rs. 2269", "to": "ACC11"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 1764", "title": "Transfer: Rs. 1764", "to": "ACC15"}, {"arrows": "to", "from": "ACC19", "label": "Rs. 3788", "title": "Transfer: Rs. 3788", "to": "ACC8"}, {"arrows": "to", "from": "ACC15", "label": "Rs. 3334", "title": "Transfer: Rs. 3334", "to": "ACC2"}, {"arrows": "to", "from": "ACC15", "label": "Rs. 4398", "title": "Transfer: Rs. 4398", "to": "ACC3"}, {"arrows": "to", "from": "ACC15", "label": "Rs. 766", "title": "Transfer: Rs. 766", "to": "ACC16"}, {"arrows": "to", "from": "ACC15", "label": "Rs. 2098", "title": "Transfer: Rs. 2098", "to": "ACC12"}, {"arrows": "to", "from": "ACC2", "label": "Rs. 3820", "title": "Transfer: Rs. 3820", "to": "ACC19"}, {"arrows": "to", "from": "ACC2", "label": "Rs. 264", "title": "Transfer: Rs. 264", "to": "ACC13"}, {"arrows": "to", "from": "ACC2", "label": "Rs. 793", "title": "Transfer: Rs. 793", "to": "ACC6"}, {"arrows": "to", "from": "ACC2", "label": "Rs. 1968", "title": "Transfer: Rs. 1968", "to": "ACC4"}, {"arrows": "to", "from": "ACC1", "label": "Rs. 3974", "title": "Transfer: Rs. 3974", "to": "ACC8"}, {"arrows": "to", "from": "ACC1", "label": "Rs. 1978", "title": "Transfer: Rs. 1978", "to": "ACC5"}, {"arrows": "to", "from": "ACC1", "label": "Rs. 2175", "title": "Transfer: Rs. 2175", "to": "ACC16"}, {"arrows": "to", "from": "ACC1", "label": "Rs. 4229", "title": "Transfer: Rs. 4229", "to": "ACC18"}, {"arrows": "to", "from": "ACC1", "label": "Rs. 518", "title": "Transfer: Rs. 518", "to": "ACC2"}, {"arrows": "to", "from": "ACC9", "label": "Rs. 3251", "title": "Transfer: Rs. 3251", "to": "ACC8"}, {"arrows": "to", "from": "ACC9", "label": "Rs. 1523", "title": "Transfer: Rs. 1523", "to": "ACC3"}, {"arrows": "to", "from": "ACC9", "label": "Rs. 4502", "title": "Transfer: Rs. 4502", "to": "ACC5"}, {"arrows": "to", "from": "ACC9", "label": "Rs. 1878", "title": "Transfer: Rs. 1878", "to": "ACC11"}, {"arrows": "to", "from": "ACC9", "label": "Rs. 4941", "title": "Transfer: Rs. 4941", "to": "ACC10"}, {"arrows": "to", "from": "ACC18", "label": "Rs. 3729", "title": "Transfer: Rs. 3729", "to": "ACC4"}, {"arrows": "to", "from": "ACC21", "label": "Rs. 4950", "title": "Transfer: Rs. 4950", "to": "ACC22"}, {"arrows": "to", "from": "ACC22", "label": "Rs. 5358", "title": "Transfer: Rs. 5358", "to": "ACC23"}, {"arrows": "to", "from": "ACC23", "label": "Rs. 7283", "title": "Transfer: Rs. 7283", "to": "ACC24"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

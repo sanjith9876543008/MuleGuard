@@ -1,0 +1,9 @@
+joblib
+lightgbm
+networkx
+numpy
+pandas
+plotly
+pyvis
+scikit-learn
+streamlit
