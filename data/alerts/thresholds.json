@@ -1,0 +1,7 @@
+{
+  "high_threshold": 0.42575252056121826,
+  "medium_threshold": 0.03624821826815605,
+  "high_rate": 0.001,
+  "medium_rate": 0.01,
+  "model": "mule_model.pkl"
+}
